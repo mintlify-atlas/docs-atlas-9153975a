@@ -1,80 +1,136 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Scrape job postings from multiple job boards in under a minute."
 ---
 
-## Get started in three steps
+<Steps>
+  <Step title="Install JobSpy">
+    If you haven't installed JobSpy yet, install it with pip:
 
-Get your documentation site running locally and make your first customization.
+    ```bash
+    pip install -U python-jobspy
+    ```
 
-### Step 1: Set up your local environment
+    Python 3.10 or higher is required. See [Installation](/installation) for full details.
+  </Step>
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Import and call scrape_jobs()">
+    Import `scrape_jobs` from the `jobspy` package and run your first search:
 
-### Step 2: Deploy your changes
+    ```python
+    import csv
+    from jobspy import scrape_jobs
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    jobs = scrape_jobs(
+        site_name=["indeed", "linkedin", "zip_recruiter", "google"],
+        search_term="software engineer",
+        google_search_term="software engineer jobs near San Francisco, CA since yesterday",
+        location="San Francisco, CA",
+        results_wanted=20,
+        hours_old=72,
+        country_indeed="USA",
+    )
+    ```
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    `scrape_jobs()` runs all specified boards concurrently and returns a single Pandas DataFrame.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Tip>
+      Start with `indeed` — it is currently the best-performing scraper with no rate limiting. LinkedIn is the most restrictive and typically rate limits around the 10th page with a single IP address.
+    </Tip>
+  </Step>
 
-### Step 3: Go live
+  <Step title="View results">
+    Print a summary and preview the first few rows:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    ```python
+    print(f"Found {len(jobs)} jobs")
+    print(jobs.head())
+    ```
+
+    The DataFrame contains the following columns:
+
+    | Column | Description |
+    |---|---|
+    | `site` | Job board the posting came from (e.g. `indeed`, `linkedin`) |
+    | `title` | Job title |
+    | `company` | Company name |
+    | `city` | City of the job location |
+    | `state` | State or region |
+    | `job_type` | Employment type: `fulltime`, `parttime`, `internship`, `contract` |
+    | `interval` | Salary pay period: `yearly`, `monthly`, `weekly`, `daily`, `hourly` |
+    | `min_amount` | Minimum salary amount |
+    | `max_amount` | Maximum salary amount |
+    | `job_url` | URL to the job posting |
+    | `description` | Full job description (Markdown by default) |
+  </Step>
+
+  <Step title="Export results">
+    Save your results to CSV or Excel for further analysis.
+
+    <CodeGroup>
+
+    ```python export to CSV
+    import csv
+
+    jobs.to_csv(
+        "jobs.csv",
+        quoting=csv.QUOTE_NONNUMERIC,
+        escapechar="\\",
+        index=False,
+    )
+    ```
+
+    ```python export to Excel
+    jobs.to_excel("jobs.xlsx", index=False)
+    ```
+
+    </CodeGroup>
+
+    <Note>
+      Use `quoting=csv.QUOTE_NONNUMERIC` and `escapechar="\\"` when exporting to CSV. Job descriptions often contain commas, quotes, and newlines that will break a plain CSV export.
+    </Note>
+
+    <Check>
+      Your job results are now saved and ready for filtering, analysis, or loading into a database.
+    </Check>
+  </Step>
+</Steps>
+
+## Complete example
+
+Here is the full working script from start to finish:
+
+```python
+import csv
+from jobspy import scrape_jobs
+
+jobs = scrape_jobs(
+    site_name=["indeed", "linkedin", "zip_recruiter", "google"],
+    search_term="software engineer",
+    google_search_term="software engineer jobs near San Francisco, CA since yesterday",
+    location="San Francisco, CA",
+    results_wanted=20,
+    hours_old=72,
+    country_indeed="USA",
+)
+
+print(f"Found {len(jobs)} jobs")
+print(jobs.head())
+
+# Export to CSV
+jobs.to_csv("jobs.csv", quoting=csv.QUOTE_NONNUMERIC, escapechar="\\", index=False)
+
+# Export to Excel
+jobs.to_excel("jobs.xlsx", index=False)
+```
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="scrape_jobs() reference" icon="code" href="/reference/scrape-jobs">
+    Full parameter reference for `scrape_jobs()`, including filtering, proxy, and LinkedIn options
+  </Card>
+  <Card title="Job board guides" icon="briefcase" href="/job-boards/indeed">
+    Per-board usage notes, rate limit behavior, and country support
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
