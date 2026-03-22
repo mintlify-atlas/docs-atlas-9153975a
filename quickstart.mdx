@@ -47,20 +47,25 @@ description: "Scrape job postings from multiple job boards in under a minute."
     print(jobs.head())
     ```
 
-    The DataFrame contains the following columns:
+    The DataFrame contains the following key columns:
 
     | Column | Description |
     |---|---|
+    | `id` | Platform-specific job identifier |
     | `site` | Job board the posting came from (e.g. `indeed`, `linkedin`) |
+    | `job_url` | URL to the job posting |
+    | `job_url_direct` | Direct employer application URL, when available |
     | `title` | Job title |
     | `company` | Company name |
-    | `city` | City of the job location |
-    | `state` | State or region |
+    | `location` | City, state, and/or country as a display string |
+    | `date_posted` | Date the job was posted |
     | `job_type` | Employment type: `fulltime`, `parttime`, `internship`, `contract` |
+    | `salary_source` | `direct_data` or `description` (where salary was found) |
     | `interval` | Salary pay period: `yearly`, `monthly`, `weekly`, `daily`, `hourly` |
     | `min_amount` | Minimum salary amount |
     | `max_amount` | Maximum salary amount |
-    | `job_url` | URL to the job posting |
+    | `currency` | Currency code (e.g. `USD`) |
+    | `is_remote` | Whether the job is remote |
     | `description` | Full job description (Markdown by default) |
   </Step>
 

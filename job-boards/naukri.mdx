@@ -20,7 +20,7 @@ jobs = scrape_jobs(
     hours_old=48,
 )
 print(f"Found {len(jobs)} jobs")
-print(jobs[["title", "company_name", "skills", "experience_range", "work_from_home_type"]])
+print(jobs[["title", "company", "skills", "experience_range", "work_from_home_type"]])
 ```
 
 ## Supported parameters
@@ -70,6 +70,6 @@ The `work_from_home_type` field is inferred from the job title, description, and
 
 ## Notes
 
-- Naukri's `hours_old` is converted to days by dividing by 86,400 before passing to the API.
+- Naukri's `hours_old` is converted to seconds internally (`hours_old × 3600`) and then to days before passing to the API.
 - Search pagination is limited to 50 pages per query.
 - A random delay of 3–7 seconds is applied between page requests.
