@@ -1,0 +1,80 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "JobSpy",
+  "projectDescription": "A Python library that scrapes job postings concurrently from LinkedIn, Indeed, Glassdoor, Google, ZipRecruiter, and more, returning results as a Pandas DataFrame.",
+  "theme": "palm",
+  "primaryColor": "#dedede",
+  "lightColor": "#fbde58",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "installation", "quickstart"]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/scraping-jobs",
+              "guides/filtering-results",
+              "guides/proxies",
+              "guides/exporting-data",
+              "guides/supported-countries"
+            ]
+          },
+          {
+            "group": "Job Boards",
+            "pages": [
+              "job-boards/linkedin",
+              "job-boards/indeed",
+              "job-boards/glassdoor",
+              "job-boards/google",
+              "job-boards/ziprecruiter",
+              "job-boards/bayt",
+              "job-boards/naukri",
+              "job-boards/bdjobs"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/scrape-jobs",
+              "reference/jobpost-schema",
+              "reference/enums"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": ["faq", "troubleshooting"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Concurrent scraping from LinkedIn, Indeed, Glassdoor, Google, ZipRecruiter, Bayt, Naukri, and BDJobs",
+    "Returns results as a Pandas DataFrame for easy data analysis and export",
+    "Proxy support with round-robin rotation to bypass rate limiting",
+    "Flexible filtering by job type, location, salary, remote status, and hours since posted",
+    "Salary extraction and normalization to annual amounts",
+    "Support for 60+ countries on Indeed and Glassdoor",
+    "Job description output in Markdown or HTML format",
+    "LinkedIn company-specific job searches"
+  ],
+  "publicApiSurface": [
+    "scrape_jobs(site_name, search_term, google_search_term, location, distance, is_remote, job_type, easy_apply, results_wanted, country_indeed, proxies, ca_cert, description_format, linkedin_fetch_description, linkedin_company_ids, offset, hours_old, enforce_annual_salary, verbose, user_agent)",
+    "JobPost (Pydantic model)",
+    "JobResponse (Pydantic model)",
+    "ScraperInput (Pydantic model)",
+    "Site (Enum: LINKEDIN, INDEED, ZIP_RECRUITER, GLASSDOOR, GOOGLE, BAYT, NAUKRI, BDJOBS)",
+    "JobType (Enum: FULL_TIME, PART_TIME, CONTRACT, TEMPORARY, INTERNSHIP, ...)",
+    "Country (Enum with 60+ countries)",
+    "CompensationInterval (Enum: YEARLY, MONTHLY, WEEKLY, DAILY, HOURLY)",
+    "Compensation (Pydantic model)",
+    "Location (Pydantic model)",
+    "Scraper (Abstract base class)"
+  ]
+}
